@@ -1,0 +1,18 @@
+@startuml C4_Container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Диаграмма контейнеров ИС учета МТЦ [melnikov]
+
+Person(user, "Сотрудник", "Уборщик / Кладовщик / Менеджер")
+
+System_Boundary(mtz_b, "ИС Учета МТЦ [melnikov]") {
+    Container(web_app, "Web Client", "React / HTML5", "Интерфейс работы с карточками МТЦ и актами")
+    Container(api_service, "Backend API", "Python (FastAPI)", "Бизнес-логика учета, проведение документов")
+    ContainerDb(db, "PostgreSQL Database", "PostgreSQL 15+", "Хранение справочников химии, складов и остатков")
+}
+
+Rel(user, web_app, "Использует", "HTTPS")
+Rel(web_app, api_service, "REST API запросы", "JSON/HTTP")
+Rel(api_service, db, "SQL-запросы", "psycopg2 / SQLAlchemy")
+
+@enduml

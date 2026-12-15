@@ -1,0 +1,51 @@
+@startuml ERD_MTZ
+entity "users" {
+    * id : SERIAL <<PK>>
+    --
+    username : VARCHAR(50)
+    full_name : VARCHAR(100)
+    role : VARCHAR(20)
+}
+
+entity "locations" {
+    * id : SERIAL <<PK>>
+    --
+    code : VARCHAR(20)
+    name : VARCHAR(100)
+    responsible_user_id : INT <<FK>>
+}
+
+entity "items" {
+    * id : SERIAL <<PK>>
+    --
+    inventory_number : VARCHAR(50) <<UNIQUE>>
+    name : VARCHAR(200)
+    category : VARCHAR(50)
+    unit : VARCHAR(20)
+}
+
+entity "batches" {
+    * id : SERIAL <<PK>>
+    --
+    item_id : INT <<FK>>
+    doc_number : VARCHAR(50)
+    unit_price : NUMERIC(12, 2)
+    received_at : TIMESTAMP
+}
+
+entity "item_balances" {
+    * id : SERIAL <<PK>>
+    --
+    location_id : INT <<FK>>
+    batch_id : INT <<FK>>
+    mol_user_id : INT <<FK>>
+    quantity : NUMERIC(10, 2)
+    updated_at : TIMESTAMP
+}
+
+users ||--o{ locations
+items ||--o{ batches
+locations ||--o{ item_balances
+batches ||--o{ item_balances
+users ||--o{ item_balances
+@enduml

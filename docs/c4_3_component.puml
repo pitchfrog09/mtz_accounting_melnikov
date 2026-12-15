@@ -1,0 +1,18 @@
+@startuml C4_Component
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Диаграмма компонентов Backend API
+
+Container(api_service, "Backend API", "Python (FastAPI)", "Бизнес-логика учета МТЦ")
+
+Component(auth, "AuthComponent", "JWT / Sessions", "Авторизация и аутентификация пользователей")
+Component(nomenclature, "NomenclatureComponent", "CRUD Items", "Справочник бытовой химии")
+Component(doc_proc, "DocumentProcessingComponent", "Docs", "Приход, расход, списание МТЦ")
+Component(inventory, "InventoryComponent", "Inventory", "Контроль опасных остатков и отчеты")
+
+Rel(auth, nomenclature, "Проверка прав доступа")
+Rel(doc_proc, nomenclature, "Читает справочник МТЦ")
+Rel(inventory, doc_proc, "Анализ документов движения")
+Rel(inventory, nomenclature, "Сверка остатков")
+
+@enduml

@@ -1,0 +1,19 @@
+@startuml C4_Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Контекстная диаграмма ИС учета МТЦ (Вариант 13)
+
+Person(cleaner, "Уборщик", "Использует химию, инициирует списание")
+Person(storekeeper, "Кладовщик", "Принимает и выдает химию")
+Person(manager, "Менеджер объекта", "Контролирует остатки и утверждает списания")
+
+System(mtz_system, "ИС Учета МТЦ [melnikov]", "Система учета движения бытовой химии")
+
+System_Ext(erp_system, "1С:Бухгалтерия / ERP", "Корпоративная финансовая система")
+
+Rel(cleaner, mtz_system, "Запрашивает расходники и инициирует списание")
+Rel(storekeeper, mtz_system, "Проводит приход и расход МТЦ")
+Rel(manager, mtz_system, "Утверждает акты и выгружает отчеты")
+Rel(mtz_system, erp_system, "Экспортирует проводки и акты", "REST API / JSON")
+
+@enduml
