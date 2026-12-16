@@ -7,7 +7,8 @@ from alembic import context
 
 import sys, os
 sys.path.append(os.getcwd())
-from models import Base
+#Замена from models import Base на:
+from src.adapters.postgres.models import Base
 target_metadata = Base.metadata
 
 # this is the Alembic Config object, which provides
