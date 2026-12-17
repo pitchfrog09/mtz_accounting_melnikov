@@ -1,8 +1,7 @@
 # src/domain/entities.py
 from dataclasses import dataclass, field
 from datetime import datetime
-from enum import Enum
-from typing import Optional
+from enum import StrEnum
 
 from src.domain.exceptions import (
     InsufficientCellCapacityError,
@@ -10,7 +9,7 @@ from src.domain.exceptions import (
 )
 
 
-class OrderStatus(str, Enum):
+class OrderStatus(StrEnum):
     """Статусы документа оприходования/приемки."""
 
     DRAFT = "DRAFT"
@@ -21,7 +20,7 @@ class OrderStatus(str, Enum):
 class Item:
     """Номенклатура МТЦ."""
 
-    id: Optional[int]
+    id: int | None
     code: str
     title: str
     unit: str
@@ -32,7 +31,7 @@ class Item:
 class Cell:
     """Ячейка на складе."""
 
-    id: Optional[int]
+    id: int | None
     code: str
     max_capacity_volume: float
     current_occupied_volume: float = 0.0
@@ -53,7 +52,7 @@ class Cell:
 class Stock:
     """Запись об остатке товара в ячейке."""
 
-    id: Optional[int]
+    id: int | None
     item_id: int
     cell_id: int
     quantity: int
@@ -72,7 +71,7 @@ class OrderItem:
 class Order:
     """Документ приемки товара."""
 
-    id: Optional[int]
+    id: int | None
     doc_number: str
     created_at: datetime
     storekeeper_id: int

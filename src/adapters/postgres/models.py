@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy import (
     DateTime,
@@ -28,7 +27,7 @@ class UserModel(Base):
     username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     full_name: Mapped[str] = mapped_column(String(100), nullable=False)
     role: Mapped[str] = mapped_column(String(20), nullable=False)
-    hashed_password: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    hashed_password: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
 
 class ItemModel(Base):
@@ -52,7 +51,7 @@ class CellModel(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     code: Mapped[str] = mapped_column(String(20), unique=True, nullable=False)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
-    responsible_user_id: Mapped[Optional[int]] = mapped_column(
+    responsible_user_id: Mapped[int | None] = mapped_column(
         Integer, ForeignKey("users.id"), nullable=True
     )
     max_capacity_volume: Mapped[float] = mapped_column(
@@ -72,27 +71,27 @@ class BatchModel(Base):
     )
     doc_number: Mapped[str] = mapped_column(String(50), nullable=False)
     unit_price: Mapped[float] = mapped_column(Numeric(12, 2), nullable=False)
-    received_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    received_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
 class StockModel(Base):
     __tablename__ = "item_balances"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    item_id: Mapped[Optional[int]] = mapped_column(
+    item_id: Mapped[int | None] = mapped_column(
         Integer, ForeignKey("items.id"), nullable=True
     )
     location_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("locations.id"), nullable=False
     )
-    batch_id: Mapped[Optional[int]] = mapped_column(
+    batch_id: Mapped[int | None] = mapped_column(
         Integer, ForeignKey("batches.id"), nullable=True
     )
-    mol_user_id: Mapped[Optional[int]] = mapped_column(
+    mol_user_id: Mapped[int | None] = mapped_column(
         Integer, ForeignKey("users.id"), nullable=True
     )
     quantity: Mapped[float] = mapped_column(Numeric(10, 2), nullable=False, default=0)
-    updated_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
 class OrderModel(Base):

@@ -1,10 +1,9 @@
-from enum import Enum
-from typing import Optional
+from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class Role(str, Enum):
+class Role(StrEnum):
     ADMIN = "Admin"
     WORKER = "Worker"
     ANALYST = "Analyst"
@@ -18,10 +17,10 @@ class ItemCreate(BaseModel):
 
 
 class ItemUpdate(BaseModel):
-    code: Optional[str] = Field(default=None, min_length=1, max_length=50)
-    title: Optional[str] = Field(default=None, min_length=1, max_length=200)
-    unit: Optional[str] = Field(default=None, min_length=1, max_length=20)
-    volume_per_unit: Optional[float] = Field(default=None, ge=0)
+    code: str | None = Field(default=None, min_length=1, max_length=50)
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    unit: str | None = Field(default=None, min_length=1, max_length=20)
+    volume_per_unit: float | None = Field(default=None, ge=0)
 
 
 class ItemResponse(BaseModel):
@@ -40,8 +39,8 @@ class CellCreate(BaseModel):
 
 
 class CellUpdate(BaseModel):
-    code: Optional[str] = Field(default=None, min_length=1, max_length=20)
-    max_capacity_volume: Optional[float] = Field(default=None, ge=0)
+    code: str | None = Field(default=None, min_length=1, max_length=20)
+    max_capacity_volume: float | None = Field(default=None, ge=0)
 
 
 class CellResponse(BaseModel):
@@ -61,7 +60,7 @@ class ReceptionCreate(BaseModel):
 
 
 class StockResponse(BaseModel):
-    id: Optional[int]
+    id: int | None
     item_id: int
     cell_id: int
     quantity: int

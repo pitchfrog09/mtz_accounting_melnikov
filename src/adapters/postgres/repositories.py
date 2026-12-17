@@ -1,5 +1,3 @@
-from typing import Optional
-
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -34,11 +32,11 @@ class PostgresItemRepository(AbstractItemRepository):
             volume_per_unit=float(m.volume_per_unit or 0),
         )
 
-    async def get_by_id(self, item_id: int) -> Optional[Item]:
+    async def get_by_id(self, item_id: int) -> Item | None:
         m = await self.session.get(ItemModel, item_id)
         return self._to_domain(m) if m else None
 
-    async def get_by_code(self, code: str) -> Optional[Item]:
+    async def get_by_code(self, code: str) -> Item | None:
         stmt = select(ItemModel).where(ItemModel.inventory_number == code)
         m = (await self.session.execute(stmt)).scalars().first()
         return self._to_domain(m) if m else None
@@ -92,7 +90,7 @@ class PostgresCellRepository(AbstractCellRepository):
             current_occupied_volume=float(m.current_occupied_volume or 0),
         )
 
-    async def get_by_id(self, cell_id: int) -> Optional[Cell]:
+    async def get_by_id(self, cell_id: int) -> Cell | None:
         m = await self.session.get(CellModel, cell_id)
         return self._to_domain(m) if m else None
 
@@ -153,7 +151,7 @@ class PostgresStockRepository(AbstractStockRepository):
             quantity=int(m.quantity or 0),
         )
 
-    async def get_by_item_and_cell(self, item_id: int, cell_id: int) -> Optional[Stock]:
+    async def get_by_item_and_cell(self, item_id: int, cell_id: int) -> Stock | None:
         stmt = select(StockModel).where(
             StockModel.item_id == item_id,
             StockModel.location_id == cell_id,
@@ -249,7 +247,7 @@ class PostgresOrderRepository(AbstractOrderRepository):
         rows = (await self.session.execute(stmt)).scalars().unique().all()
         return [self._to_domain(m) for m in rows]
 
-    async def get_by_id(self, order_id: int) -> Optional[Order]:
+    async def get_by_id(self, order_id: int) -> Order | None:
         stmt = (
             select(OrderModel)
             .options(selectinload(OrderModel.items))

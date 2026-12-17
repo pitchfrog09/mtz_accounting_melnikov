@@ -1,16 +1,15 @@
 from abc import ABC, abstractmethod
-from typing import Optional
 
 from src.domain.entities import Cell, Item, Order, Stock
 
 
 class AbstractItemRepository(ABC):
     @abstractmethod
-    async def get_by_id(self, item_id: int) -> Optional[Item]:
+    async def get_by_id(self, item_id: int) -> Item | None:
         pass
 
     @abstractmethod
-    async def get_by_code(self, code: str) -> Optional[Item]:
+    async def get_by_code(self, code: str) -> Item | None:
         pass
 
     @abstractmethod
@@ -32,7 +31,7 @@ class AbstractItemRepository(ABC):
 
 class AbstractCellRepository(ABC):
     @abstractmethod
-    async def get_by_id(self, cell_id: int) -> Optional[Cell]:
+    async def get_by_id(self, cell_id: int) -> Cell | None:
         pass
 
     @abstractmethod
@@ -58,7 +57,7 @@ class AbstractCellRepository(ABC):
 
 class AbstractStockRepository(ABC):
     @abstractmethod
-    async def get_by_item_and_cell(self, item_id: int, cell_id: int) -> Optional[Stock]:
+    async def get_by_item_and_cell(self, item_id: int, cell_id: int) -> Stock | None:
         pass
 
     @abstractmethod
@@ -84,5 +83,5 @@ class AbstractOrderRepository(ABC):
         pass
 
     @abstractmethod
-    async def get_by_id(self, order_id: int) -> Optional[Order]:
+    async def get_by_id(self, order_id: int) -> Order | None:
         pass

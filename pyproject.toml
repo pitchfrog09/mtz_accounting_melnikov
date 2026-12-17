@@ -1,6 +1,6 @@
 [tool.ruff]
 line-length = 88
-target-version = "py39"
+target-version = "py311" # было "py39"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -8,10 +8,10 @@ select = ["E", "F", "I", "UP"]
 
 [tool.black]
 line-length = 88
-target-version = ["py39"]
+target-version = ["py311"] # было "py39"
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.11" # было "py3.9"
 mypy_path = "."
 files = ["src/domain", "src/services"]
 ignore_missing_imports = true

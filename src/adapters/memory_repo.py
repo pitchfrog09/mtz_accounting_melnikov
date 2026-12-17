@@ -1,5 +1,3 @@
-from typing import Optional
-
 from src.domain.entities import Cell, Item, Order, Stock
 from src.domain.interfaces import (
     AbstractCellRepository,
@@ -21,10 +19,10 @@ class InMemoryItemRepository(AbstractItemRepository):
         self._data[item.id] = item
         return item
 
-    async def get_by_id(self, item_id: int) -> Optional[Item]:
+    async def get_by_id(self, item_id: int) -> Item | None:
         return self._data.get(item_id)
 
-    async def get_by_code(self, code: str) -> Optional[Item]:
+    async def get_by_code(self, code: str) -> Item | None:
         for item in self._data.values():
             if item.code == code:
                 return item
@@ -53,7 +51,7 @@ class InMemoryCellRepository(AbstractCellRepository):
         self._data[cell.id] = cell
         return cell
 
-    async def get_by_id(self, cell_id: int) -> Optional[Cell]:
+    async def get_by_id(self, cell_id: int) -> Cell | None:
         return self._data.get(cell_id)
 
     async def list_all(self) -> list[Cell]:
@@ -75,7 +73,7 @@ class InMemoryStockRepository(AbstractStockRepository):
         self._data: dict[str, Stock] = {}
         self._counter = 1
 
-    async def get_by_item_and_cell(self, item_id: int, cell_id: int) -> Optional[Stock]:
+    async def get_by_item_and_cell(self, item_id: int, cell_id: int) -> Stock | None:
         return self._data.get(f"{item_id}_{cell_id}")
 
     async def list_all(self) -> list[Stock]:
@@ -106,5 +104,5 @@ class InMemoryOrderRepository(AbstractOrderRepository):
     async def list_all(self) -> list[Order]:
         return list(self._orders.values())
 
-    async def get_by_id(self, order_id: int) -> Optional[Order]:
+    async def get_by_id(self, order_id: int) -> Order | None:
         return self._orders.get(order_id)
