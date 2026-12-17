@@ -1,17 +1,17 @@
-from typing import Dict, List, Optional
+from typing import Optional
 
-from src.domain.entities import Item, Cell, Stock, Order
+from src.domain.entities import Cell, Item, Order, Stock
 from src.domain.interfaces import (
-    AbstractItemRepository,
     AbstractCellRepository,
-    AbstractStockRepository,
+    AbstractItemRepository,
     AbstractOrderRepository,
+    AbstractStockRepository,
 )
 
 
 class InMemoryItemRepository(AbstractItemRepository):
     def __init__(self):
-        self._data: Dict[int, Item] = {}
+        self._data: dict[int, Item] = {}
         self._counter = 1
 
     async def add(self, item: Item) -> Item:
@@ -30,7 +30,7 @@ class InMemoryItemRepository(AbstractItemRepository):
                 return item
         return None
 
-    async def list_all(self) -> List[Item]:
+    async def list_all(self) -> list[Item]:
         return list(self._data.values())
 
     async def update(self, item: Item) -> Item:
@@ -43,7 +43,7 @@ class InMemoryItemRepository(AbstractItemRepository):
 
 class InMemoryCellRepository(AbstractCellRepository):
     def __init__(self):
-        self._data: Dict[int, Cell] = {}
+        self._data: dict[int, Cell] = {}
         self._counter = 1
 
     async def add(self, cell: Cell) -> Cell:
@@ -56,7 +56,7 @@ class InMemoryCellRepository(AbstractCellRepository):
     async def get_by_id(self, cell_id: int) -> Optional[Cell]:
         return self._data.get(cell_id)
 
-    async def list_all(self) -> List[Cell]:
+    async def list_all(self) -> list[Cell]:
         return list(self._data.values())
 
     async def update(self, cell: Cell) -> Cell:
@@ -72,16 +72,16 @@ class InMemoryCellRepository(AbstractCellRepository):
 
 class InMemoryStockRepository(AbstractStockRepository):
     def __init__(self):
-        self._data: Dict[str, Stock] = {}
+        self._data: dict[str, Stock] = {}
         self._counter = 1
 
     async def get_by_item_and_cell(self, item_id: int, cell_id: int) -> Optional[Stock]:
         return self._data.get(f"{item_id}_{cell_id}")
 
-    async def list_all(self) -> List[Stock]:
+    async def list_all(self) -> list[Stock]:
         return list(self._data.values())
 
-    async def list_by_item(self, item_id: int) -> List[Stock]:
+    async def list_by_item(self, item_id: int) -> list[Stock]:
         return [s for s in self._data.values() if s.item_id == item_id]
 
     async def save(self, stock: Stock) -> None:
@@ -93,7 +93,7 @@ class InMemoryStockRepository(AbstractStockRepository):
 
 class InMemoryOrderRepository(AbstractOrderRepository):
     def __init__(self):
-        self._orders: Dict[int, Order] = {}
+        self._orders: dict[int, Order] = {}
         self._counter = 1
 
     async def save(self, order: Order) -> Order:
@@ -103,7 +103,7 @@ class InMemoryOrderRepository(AbstractOrderRepository):
         self._orders[order.id] = order
         return order
 
-    async def list_all(self) -> List[Order]:
+    async def list_all(self) -> list[Order]:
         return list(self._orders.values())
 
     async def get_by_id(self, order_id: int) -> Optional[Order]:

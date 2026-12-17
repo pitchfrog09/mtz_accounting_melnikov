@@ -1,5 +1,3 @@
-from typing import List
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
@@ -9,7 +7,7 @@ from src.adapters.postgres.database import get_session
 from src.adapters.postgres.models import StockModel
 from src.adapters.postgres.repositories import PostgresCellRepository
 from src.api.dependencies import require_roles
-from src.api.schemas import CellCreate, CellUpdate, CellResponse
+from src.api.schemas import CellCreate, CellResponse, CellUpdate
 from src.domain.entities import Cell
 
 router = APIRouter(prefix="/cells", tags=["cells"])
@@ -17,7 +15,7 @@ router = APIRouter(prefix="/cells", tags=["cells"])
 ALL_ROLES = ("Admin", "Worker", "Analyst")
 
 
-@router.get("", response_model=List[CellResponse])
+@router.get("", response_model=list[CellResponse])
 async def list_cells(
     session: AsyncSession = Depends(get_session),
     _=Depends(require_roles(*ALL_ROLES)),

@@ -1,16 +1,18 @@
 # src/domain/entities.py
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import List, Optional
 from enum import Enum
+from typing import Optional
+
 from src.domain.exceptions import (
-    InvalidQuantityError,
     InsufficientCellCapacityError,
+    InvalidQuantityError,
 )
 
 
 class OrderStatus(str, Enum):
     """Статусы документа оприходования/приемки."""
+
     DRAFT = "DRAFT"
     CONDUCTED = "CONDUCTED"
 
@@ -18,6 +20,7 @@ class OrderStatus(str, Enum):
 @dataclass
 class Item:
     """Номенклатура МТЦ."""
+
     id: Optional[int]
     code: str
     title: str
@@ -28,6 +31,7 @@ class Item:
 @dataclass
 class Cell:
     """Ячейка на складе."""
+
     id: Optional[int]
     code: str
     max_capacity_volume: float
@@ -48,6 +52,7 @@ class Cell:
 @dataclass
 class Stock:
     """Запись об остатке товара в ячейке."""
+
     id: Optional[int]
     item_id: int
     cell_id: int
@@ -57,6 +62,7 @@ class Stock:
 @dataclass
 class OrderItem:
     """Строка в документе приемки."""
+
     item_id: int
     quantity: int
     price: float
@@ -65,12 +71,13 @@ class OrderItem:
 @dataclass
 class Order:
     """Документ приемки товара."""
+
     id: Optional[int]
     doc_number: str
     created_at: datetime
     storekeeper_id: int
     status: OrderStatus = OrderStatus.DRAFT
-    items: List[OrderItem] = field(default_factory=list)
+    items: list[OrderItem] = field(default_factory=list)
 
     def add_item(self, item_id: int, quantity: int, price: float) -> None:
         if quantity <= 0:

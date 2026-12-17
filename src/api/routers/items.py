@@ -1,5 +1,3 @@
-from typing import List
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -7,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.adapters.postgres.database import get_session
 from src.adapters.postgres.repositories import PostgresItemRepository
 from src.api.dependencies import require_roles
-from src.api.schemas import ItemCreate, ItemUpdate, ItemResponse
+from src.api.schemas import ItemCreate, ItemResponse, ItemUpdate
 from src.domain.entities import Item
 
 router = APIRouter(prefix="/items", tags=["items"])
@@ -15,7 +13,7 @@ router = APIRouter(prefix="/items", tags=["items"])
 ALL_ROLES = ("Admin", "Worker", "Analyst")
 
 
-@router.get("", response_model=List[ItemResponse])
+@router.get("", response_model=list[ItemResponse])
 async def list_items(
     session: AsyncSession = Depends(get_session),
     _=Depends(require_roles(*ALL_ROLES)),

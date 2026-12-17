@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Optional
+from typing import Any, Optional
 
 from jose import jwt
 from passlib.context import CryptContext
@@ -33,7 +33,7 @@ def create_access_token(
     )
 
 
-def decode_token(token: str) -> Dict[str, Any]:
+def decode_token(token: str) -> dict[str, Any]:
     return jwt.decode(
         token,
         settings.jwt_secret_key,

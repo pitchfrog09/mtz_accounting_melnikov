@@ -6,15 +6,16 @@ from sqlalchemy import select
 
 from src.adapters.postgres.database import AsyncSessionFactory, engine
 from src.adapters.postgres.models import UserModel
-from src.api.routers import auth, items, cells, stock
+from src.api.routers import auth, cells, items, stock
 from src.api.security import hash_password
 from src.config import settings
 from src.domain.exceptions import (
     DomainException,
     InsufficientCellCapacityError,
-    ItemNotFoundError,
     InvalidQuantityError,
+    ItemNotFoundError,
 )
+
 
 async def bootstrap_admin() -> None:
     async with AsyncSessionFactory() as session:
@@ -31,11 +32,13 @@ async def bootstrap_admin() -> None:
             session.add(admin)
             await session.commit()
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await bootstrap_admin()
     yield
     await engine.dispose()
+
 
 app = FastAPI(
     title="MTZ WMS API",
@@ -47,6 +50,7 @@ app.include_router(auth.router, prefix="/api/v1")
 app.include_router(items.router, prefix="/api/v1")
 app.include_router(cells.router, prefix="/api/v1")
 app.include_router(stock.router, prefix="/api/v1")
+
 
 @app.exception_handler(ItemNotFoundError)
 async def item_not_found_handler(request: Request, exc: ItemNotFoundError):

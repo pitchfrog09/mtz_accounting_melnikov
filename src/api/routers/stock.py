@@ -1,14 +1,12 @@
-from typing import List
-
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.adapters.postgres.database import get_session
 from src.adapters.postgres.repositories import (
-    PostgresItemRepository,
     PostgresCellRepository,
-    PostgresStockRepository,
+    PostgresItemRepository,
     PostgresOrderRepository,
+    PostgresStockRepository,
 )
 from src.api.dependencies import require_roles
 from src.api.schemas import ReceptionCreate, StockResponse
@@ -19,7 +17,7 @@ router = APIRouter(prefix="/stock", tags=["stock"])
 ALL_ROLES = ("Admin", "Worker", "Analyst")
 
 
-@router.get("", response_model=List[StockResponse])
+@router.get("", response_model=list[StockResponse])
 async def list_stock(
     session: AsyncSession = Depends(get_session),
     _=Depends(require_roles(*ALL_ROLES)),
@@ -28,7 +26,7 @@ async def list_stock(
     return await repo.list_all()
 
 
-@router.get("/{item_id}", response_model=List[StockResponse])
+@router.get("/{item_id}", response_model=list[StockResponse])
 async def stock_by_item(
     item_id: int,
     session: AsyncSession = Depends(get_session),

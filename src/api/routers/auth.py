@@ -1,12 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.adapters.postgres.database import get_session
 from src.adapters.postgres.models import UserModel
 from src.api.dependencies import get_current_user, require_roles
-from src.api.schemas import UserCreate, UserLogin, UserResponse, TokenResponse
-from src.api.security import hash_password, verify_password, create_access_token
+from src.api.schemas import TokenResponse, UserCreate, UserLogin, UserResponse
+from src.api.security import create_access_token, hash_password, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

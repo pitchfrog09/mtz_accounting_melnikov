@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
-from typing import List, Optional
+from typing import Optional
 
-from src.domain.entities import Item, Cell, Stock, Order
+from src.domain.entities import Cell, Item, Order, Stock
 
 
 class AbstractItemRepository(ABC):
@@ -14,7 +14,7 @@ class AbstractItemRepository(ABC):
         pass
 
     @abstractmethod
-    async def list_all(self) -> List[Item]:
+    async def list_all(self) -> list[Item]:
         pass
 
     @abstractmethod
@@ -36,7 +36,7 @@ class AbstractCellRepository(ABC):
         pass
 
     @abstractmethod
-    async def list_all(self) -> List[Cell]:
+    async def list_all(self) -> list[Cell]:
         pass
 
     @abstractmethod
@@ -62,11 +62,11 @@ class AbstractStockRepository(ABC):
         pass
 
     @abstractmethod
-    async def list_all(self) -> List[Stock]:
+    async def list_all(self) -> list[Stock]:
         pass
 
     @abstractmethod
-    async def list_by_item(self, item_id: int) -> List[Stock]:
+    async def list_by_item(self, item_id: int) -> list[Stock]:
         pass
 
     @abstractmethod
@@ -80,7 +80,7 @@ class AbstractOrderRepository(ABC):
         pass
 
     @abstractmethod
-    async def list_all(self) -> List[Order]:
+    async def list_all(self) -> list[Order]:
         pass
 
     @abstractmethod

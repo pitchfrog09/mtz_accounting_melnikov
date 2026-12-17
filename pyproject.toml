@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.mypy]
+python_version = "3.9"
+mypy_path = "."
+files = ["src/domain", "src/services"]
+ignore_missing_imports = true
+check_untyped_defs = true

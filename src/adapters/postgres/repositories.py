@@ -1,22 +1,22 @@
-from typing import List, Optional
+from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from src.domain.entities import Item, Cell, Stock, Order, OrderItem, OrderStatus
-from src.domain.interfaces import (
-    AbstractItemRepository,
-    AbstractCellRepository,
-    AbstractStockRepository,
-    AbstractOrderRepository,
-)
 from src.adapters.postgres.models import (
-    ItemModel,
     CellModel,
-    StockModel,
-    OrderModel,
+    ItemModel,
     OrderItemModel,
+    OrderModel,
+    StockModel,
+)
+from src.domain.entities import Cell, Item, Order, OrderItem, OrderStatus, Stock
+from src.domain.interfaces import (
+    AbstractCellRepository,
+    AbstractItemRepository,
+    AbstractOrderRepository,
+    AbstractStockRepository,
 )
 
 
@@ -43,7 +43,7 @@ class PostgresItemRepository(AbstractItemRepository):
         m = (await self.session.execute(stmt)).scalars().first()
         return self._to_domain(m) if m else None
 
-    async def list_all(self) -> List[Item]:
+    async def list_all(self) -> list[Item]:
         stmt = select(ItemModel).order_by(ItemModel.id)
         rows = (await self.session.execute(stmt)).scalars().all()
         return [self._to_domain(m) for m in rows]
@@ -96,7 +96,7 @@ class PostgresCellRepository(AbstractCellRepository):
         m = await self.session.get(CellModel, cell_id)
         return self._to_domain(m) if m else None
 
-    async def list_all(self) -> List[Cell]:
+    async def list_all(self) -> list[Cell]:
         stmt = select(CellModel).order_by(CellModel.id)
         rows = (await self.session.execute(stmt)).scalars().all()
         return [self._to_domain(m) for m in rows]
@@ -161,12 +161,12 @@ class PostgresStockRepository(AbstractStockRepository):
         m = (await self.session.execute(stmt)).scalars().first()
         return self._to_domain(m) if m else None
 
-    async def list_all(self) -> List[Stock]:
+    async def list_all(self) -> list[Stock]:
         stmt = select(StockModel).order_by(StockModel.id)
         rows = (await self.session.execute(stmt)).scalars().all()
         return [self._to_domain(m) for m in rows]
 
-    async def list_by_item(self, item_id: int) -> List[Stock]:
+    async def list_by_item(self, item_id: int) -> list[Stock]:
         stmt = select(StockModel).where(StockModel.item_id == item_id)
         rows = (await self.session.execute(stmt)).scalars().all()
         return [self._to_domain(m) for m in rows]
@@ -236,17 +236,24 @@ class PostgresOrderRepository(AbstractOrderRepository):
             )
         self.session.add(m)
         await self.session.flush()
-        #await self.session.refresh(m) строка удаляется из-за ошибки при запросе к приемке товаров
+        # await self.session.refresh(m) строка удаляется
+        # из-за ошибки при запросе к приемке товаров
         return self._to_domain(m)
 
-    async def list_all(self) -> List[Order]:
-        stmt = select(OrderModel).options(selectinload(OrderModel.items)).order_by(OrderModel.id)
+    async def list_all(self) -> list[Order]:
+        stmt = (
+            select(OrderModel)
+            .options(selectinload(OrderModel.items))
+            .order_by(OrderModel.id)
+        )
         rows = (await self.session.execute(stmt)).scalars().unique().all()
         return [self._to_domain(m) for m in rows]
 
     async def get_by_id(self, order_id: int) -> Optional[Order]:
-        stmt = select(OrderModel).options(selectinload(OrderModel.items)).where(
-            OrderModel.id == order_id
+        stmt = (
+            select(OrderModel)
+            .options(selectinload(OrderModel.items))
+            .where(OrderModel.id == order_id)
         )
         m = (await self.session.execute(stmt)).scalars().first()
         return self._to_domain(m) if m else None

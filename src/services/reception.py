@@ -2,9 +2,9 @@ from datetime import datetime
 
 from src.domain.entities import Order, Stock
 from src.domain.interfaces import (
-    AbstractOrderRepository,
     AbstractCellRepository,
     AbstractItemRepository,
+    AbstractOrderRepository,
     AbstractStockRepository,
 )
 from src.services.capacity import CheckCellCapacityService
@@ -48,9 +48,13 @@ class ReceiveItemService:
         order.conduct()
         saved_order = await self.order_repo.save(order)
 
-        # 3. Занимаем объем в ячейке
+        # Шаг 3: занимаем объем в ячейке
         item = await self.item_repo.get_by_id(item_id)
         cell = await self.cell_repo.get_by_id(cell_id)
+        # После успешной проверки capacity_service гарантированно,
+        # что оба объекта существуют — assert сужает типы для mypy
+        assert item is not None
+        assert cell is not None
         cell.allocate(item.volume_per_unit * quantity)
         await self.cell_repo.save(cell)
 

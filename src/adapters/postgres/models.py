@@ -1,13 +1,13 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import Optional
 
 from sqlalchemy import (
-    String,
+    DateTime,
+    Float,
+    ForeignKey,
     Integer,
     Numeric,
-    DateTime,
-    ForeignKey,
-    Float,
+    String,
 )
 from sqlalchemy.orm import (
     DeclarativeBase,
@@ -35,11 +35,15 @@ class ItemModel(Base):
     __tablename__ = "items"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    inventory_number: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
+    inventory_number: Mapped[str] = mapped_column(
+        String(50), unique=True, nullable=False
+    )
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     category: Mapped[str] = mapped_column(String(50), nullable=False, default="")
     unit: Mapped[str] = mapped_column(String(20), nullable=False)
-    volume_per_unit: Mapped[float] = mapped_column(Float, nullable=False, server_default="0")
+    volume_per_unit: Mapped[float] = mapped_column(
+        Float, nullable=False, server_default="0"
+    )
 
 
 class CellModel(Base):
@@ -51,15 +55,21 @@ class CellModel(Base):
     responsible_user_id: Mapped[Optional[int]] = mapped_column(
         Integer, ForeignKey("users.id"), nullable=True
     )
-    max_capacity_volume: Mapped[float] = mapped_column(Float, nullable=False, server_default="0")
-    current_occupied_volume: Mapped[float] = mapped_column(Float, nullable=False, server_default="0")
+    max_capacity_volume: Mapped[float] = mapped_column(
+        Float, nullable=False, server_default="0"
+    )
+    current_occupied_volume: Mapped[float] = mapped_column(
+        Float, nullable=False, server_default="0"
+    )
 
 
 class BatchModel(Base):
     __tablename__ = "batches"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    item_id: Mapped[int] = mapped_column(Integer, ForeignKey("items.id"), nullable=False)
+    item_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("items.id"), nullable=False
+    )
     doc_number: Mapped[str] = mapped_column(String(50), nullable=False)
     unit_price: Mapped[float] = mapped_column(Numeric(12, 2), nullable=False)
     received_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
@@ -95,7 +105,7 @@ class OrderModel(Base):
         Integer, ForeignKey("users.id"), nullable=False
     )
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="DRAFT")
-    items: Mapped[List["OrderItemModel"]] = relationship(
+    items: Mapped[list["OrderItemModel"]] = relationship(
         back_populates="order", cascade="all, delete-orphan"
     )
 
